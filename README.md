@@ -233,7 +233,6 @@ Digital Design
 </a>
 
 <a href="https://github.com/AssassinK786">
-  <img align="top" width="49%" src="https://github.com/AssassinK786/AssassinK786/raw/main/.metrics/achievements.svg" />
 </a>
 
 </details>

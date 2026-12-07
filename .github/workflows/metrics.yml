@@ -1,7 +1,8 @@
 name: Metrics
 on:
   # Schedule daily updates
-  schedule: [{cron: "0 0 * * *"}]
+  # Off the top of the hour: GitHub delays 00:00 UTC scheduled runs by hours.
+  schedule: [{cron: "23 0 * * *"}]
   # (optional) Run workflow manually
   workflow_dispatch:
   # (optional) Run workflow when pushing on master/main
@@ -16,18 +17,9 @@ jobs:
         with:
           token: ${{ secrets.METRICS_TOKEN }}
 
-      - uses: lowlighter/metrics@latest
-        with:
-          filename: .metrics/achievements.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-          user: AssassinK786
-          base: achievements
-          plugin_achievements: yes
-          plugin_achievements_threshold: B      # Display achievements with rank B or higher
-          plugin_achievements_secrets: yes      # Display unlocked secrets achievements
-          plugin_achievements_display: detailed  # Use compact display
-          plugin_achievements_limit: 0          # Display all unlocked achievements (no limit)
+      # Achievements step removed: lowlighter/metrics' achievements plugin queries
+      # GitHub "Projects (classic)", which GitHub has shut down, so it only
+      # rendered "Unexpected error" (no update since 2025-04-03).
 
       - name: header
         uses: lowlighter/metrics@latest
